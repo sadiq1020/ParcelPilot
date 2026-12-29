@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ThemeRegistry, cormorantGaramond, dmSans } from "@/theme";
+import { AuthProvider } from "@/features/auth/components/AuthProvider";
 
 export const metadata: Metadata = {
   title: "ParcelPilot — Logistics & Delivery Route Dispatch Console",
@@ -15,7 +16,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${cormorantGaramond.variable} ${dmSans.variable}`}
     >
       <body>
-        <ThemeRegistry>{children}</ThemeRegistry>
+        <ThemeRegistry>
+          <AuthProvider>{children}</AuthProvider>
+        </ThemeRegistry>
       </body>
     </html>
   );

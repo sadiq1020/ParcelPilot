@@ -1,55 +1,34 @@
-"use client";
-
-import Link from "next/link";
 import {
   Box,
-  Button,
   Card,
   CardContent,
-  Chip,
   Container,
   Stack,
   Typography,
 } from "@mui/material";
+import { AppHeader } from "@/components/AppHeader";
+import { RouteGuard } from "@/features/auth/components/RouteGuard";
 
 export default function AdminPage() {
   return (
-    <Box component="main" sx={{ minHeight: "100vh", py: 4 }}>
-      <Container maxWidth="xl">
-        <Stack spacing={3}>
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            sx={{
-              justifyContent: "space-between",
-              alignItems: { xs: "flex-start", sm: "center" },
-            }}
-          >
-            <Stack spacing={0.5}>
-              <Chip
-                label="Dispatch Manager"
-                color="primary"
-                size="small"
-                sx={{ alignSelf: "flex-start" }}
-              />
-              <Typography variant="h2">Dispatch Console</Typography>
-            </Stack>
+    <RouteGuard mode="protected" allowedRole="admin">
+      <AppHeader />
+      <Box component="main" sx={{ minHeight: "calc(100vh - 68px)", py: 4 }}>
+        <Container maxWidth="xl">
+          <Stack spacing={3}>
+            <Typography variant="h2">Dispatch Console</Typography>
 
-            <Button component={Link} href="/login" variant="outlined">
-              Back to Login
-            </Button>
+            <Card>
+              <CardContent>
+                <Typography variant="body1" color="text.secondary">
+                  Dispatch board and master shipment table placeholder. Ready
+                  for Redux store and DummyJSON seeding in upcoming steps.
+                </Typography>
+              </CardContent>
+            </Card>
           </Stack>
-
-          <Card>
-            <CardContent>
-              <Typography variant="body1" color="text.secondary">
-                Dispatch board and master shipment table placeholder. Ready for
-                Redux store and DummyJSON seeding in upcoming steps.
-              </Typography>
-            </CardContent>
-          </Card>
-        </Stack>
-      </Container>
-    </Box>
+        </Container>
+      </Box>
+    </RouteGuard>
   );
 }
