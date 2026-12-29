@@ -39,12 +39,26 @@ export function LoginForm() {
     passwordError: string | null;
   }>({ emailError: null, passwordError: null });
 
-  const handleFillDemo = (targetRole: UserRole) => {
+  const handleFillDemo = async (targetRole: UserRole) => {
     const creds = getDemoCredentials(targetRole);
     setEmail(creds.email);
     setPassword(creds.password);
-    setFieldErrors({ emailError: null, passwordError: null });
     clearAuthError();
+
+    const validation = validateLoginFields(creds.email, creds.password);
+    setFieldErrors(validation);
+    if (validation.emailError || validation.passwordError) {
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await loginWithEmail(creds.email, creds.password);
+    } catch {
+      // Error state is handled in AuthProvider via authError
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -223,7 +237,7 @@ export function LoginForm() {
 
             <Divider>
               <Typography variant="caption" color="text.secondary">
-                Fill demo credentials
+                Quick demo sign-in
               </Typography>
             </Divider>
 
