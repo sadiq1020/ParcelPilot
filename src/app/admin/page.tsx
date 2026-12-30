@@ -1,13 +1,7 @@
-import {
-  Box,
-  Card,
-  CardContent,
-  Container,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Box, Container, Stack, Typography } from "@mui/material";
 import { AppHeader } from "@/components/AppHeader";
 import { RouteGuard } from "@/features/auth/components/RouteGuard";
+import { ShipmentsSeedStatus } from "@/features/shipments/components/ShipmentsSeedStatus";
 
 export default function AdminPage() {
   return (
@@ -17,15 +11,7 @@ export default function AdminPage() {
         <Container maxWidth="xl">
           <Stack spacing={3}>
             <Typography variant="h2">Dispatch Console</Typography>
-
-            <Card>
-              <CardContent>
-                <Typography variant="body1" color="text.secondary">
-                  Dispatch board and master shipment table placeholder. Ready
-                  for Redux store and DummyJSON seeding in upcoming steps.
-                </Typography>
-              </CardContent>
-            </Card>
+            <ShipmentsSeedStatus />
           </Stack>
         </Container>
       </Box>
