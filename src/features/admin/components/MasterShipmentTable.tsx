@@ -132,7 +132,22 @@ export function MasterShipmentTable() {
 
   return (
     <Stack spacing={1.5}>
-      <Typography variant="h5">Master Shipment Table</Typography>
+      <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+        <Box
+          sx={{
+            width: 4,
+            height: 20,
+            borderRadius: 9999,
+            bgcolor: "primary.main",
+          }}
+        />
+        <Typography
+          variant="h5"
+          sx={{ fontWeight: 700, letterSpacing: "0.01em" }}
+        >
+          Master Shipment Table
+        </Typography>
+      </Stack>
 
       <Card>
         <CardContent sx={{ p: 2.5, "&:last-child": { pb: 2.5 } }}>

@@ -151,9 +151,22 @@ export function DispatchBoard() {
 
   return (
     <Stack spacing={1.5}>
-      <Typography variant="h5">
-        Split-Screen Drag-and-Drop Dispatch Board
-      </Typography>
+      <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+        <Box
+          sx={{
+            width: 4,
+            height: 20,
+            borderRadius: 9999,
+            bgcolor: "primary.main",
+          }}
+        />
+        <Typography
+          variant="h5"
+          sx={{ fontWeight: 700, letterSpacing: "0.01em" }}
+        >
+          Split-Screen Drag-and-Drop Dispatch Board
+        </Typography>
+      </Stack>
 
       <DragDropContext onDragEnd={handleDragEnd}>
         <Grid container spacing={2.5}>

@@ -51,8 +51,18 @@ export function AdminConsoleView() {
             }}
           >
             <Stack spacing={0.5}>
-              <Typography variant="h2">Dispatch Console</Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography
+                variant="h2"
+                color="primary.light"
+                sx={{
+                  pl: 1.75,
+                  borderLeft: "3px solid",
+                  borderColor: "primary.main",
+                }}
+              >
+                Dispatch Console
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ pl: 2 }}>
                 Assign unassigned parcels to the active driver queue, reorder
                 stops, and monitor live last-mile execution.
               </Typography>

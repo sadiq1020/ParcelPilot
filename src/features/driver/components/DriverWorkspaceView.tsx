@@ -110,8 +110,18 @@ export function DriverWorkspaceView() {
   return (
     <Stack spacing={3}>
       <Stack spacing={0.5}>
-        <Typography variant="h2">My Delivery Route</Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography
+          variant="h2"
+          color="primary.light"
+          sx={{
+            pl: 1.75,
+            borderLeft: "3px solid",
+            borderColor: "primary.main",
+          }}
+        >
+          My Delivery Route
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ pl: 2 }}>
           Drag stops using the handle to reorder your route sequence, inspect
           parcel manifests, and record delivery outcomes.
         </Typography>
@@ -135,9 +145,21 @@ export function DriverWorkspaceView() {
       <Stack spacing={1.5}>
         <Stack
           direction="row"
-          sx={{ justifyContent: "space-between", alignItems: "center" }}
+          spacing={1.25}
+          sx={{ alignItems: "center" }}
         >
-          <Typography variant="h5">
+          <Box
+            sx={{
+              width: 4,
+              height: 20,
+              borderRadius: 9999,
+              bgcolor: "primary.main",
+            }}
+          />
+          <Typography
+            variant="h5"
+            sx={{ fontWeight: 700, letterSpacing: "0.01em" }}
+          >
             Assigned Stops ({driverRoute.length})
           </Typography>
         </Stack>
