@@ -48,36 +48,64 @@ export function AuthProvider({ children }: AuthProviderProps) {
       return;
     }
 
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (!firebaseUser) {
+    let settled = false;
+    const safetyTimer = window.setTimeout(() => {
+      if (!settled) {
+        setLoading(false);
+      }
+    }, 5000);
+
+    const unsubscribe = onAuthStateChanged(
+      auth,
+      async (firebaseUser) => {
+        settled = true;
+        window.clearTimeout(safetyTimer);
+        try {
+          if (!firebaseUser) {
+            setUser(null);
+            setRole(null);
+            return;
+          }
+
+          const resolvedRole = resolveRoleFromEmail(firebaseUser.email);
+          if (!resolvedRole) {
+            await signOut(auth);
+            setUser(null);
+            setRole(null);
+            setAuthError(
+              `The account "${firebaseUser.email ?? "unknown"}" is not authorized for ParcelPilot. Please sign in with an admin or driver account.`
+            );
+            return;
+          }
+
+          setUser({
+            uid: firebaseUser.uid,
+            email: firebaseUser.email ?? "",
+          });
+          setRole(resolvedRole);
+          setAuthError(null);
+        } catch (err) {
+          setUser(null);
+          setRole(null);
+          setAuthError(formatFirebaseAuthError(err));
+        } finally {
+          setLoading(false);
+        }
+      },
+      (err) => {
+        settled = true;
+        window.clearTimeout(safetyTimer);
         setUser(null);
         setRole(null);
+        setAuthError(formatFirebaseAuthError(err));
         setLoading(false);
-        return;
       }
+    );
 
-      const resolvedRole = resolveRoleFromEmail(firebaseUser.email);
-      if (!resolvedRole) {
-        await signOut(auth);
-        setUser(null);
-        setRole(null);
-        setAuthError(
-          `The account "${firebaseUser.email ?? "unknown"}" is not authorized for ParcelPilot. Please sign in with an admin or driver account.`
-        );
-        setLoading(false);
-        return;
-      }
-
-      setUser({
-        uid: firebaseUser.uid,
-        email: firebaseUser.email ?? "",
-      });
-      setRole(resolvedRole);
-      setAuthError(null);
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
+    return () => {
+      window.clearTimeout(safetyTimer);
+      unsubscribe();
+    };
   }, []);
 
   const clearAuthError = useCallback(() => {
