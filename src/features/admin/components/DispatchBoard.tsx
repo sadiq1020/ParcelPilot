@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import {
   DragDropContext,
   Draggable,
@@ -15,14 +16,18 @@ import {
   Chip,
   Grid,
   IconButton,
+  InputAdornment,
   Skeleton,
   Stack,
+  TextField,
   Tooltip,
   Typography,
 } from "@mui/material";
 import DragIndicatorRoundedIcon from "@mui/icons-material/DragIndicatorRounded";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
+import ClearRoundedIcon from "@mui/icons-material/ClearRounded";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   selectDriverRoute,
@@ -53,6 +58,18 @@ export function DispatchBoard() {
   const driverQueue = useAppSelector((state) =>
     selectDriverRoute(state, DEFAULT_DRIVER_UID)
   );
+  const [poolSearch, setPoolSearch] = useState("");
+
+  const filteredPool = useMemo(() => {
+    const query = poolSearch.trim().toLowerCase();
+    if (!query) return unassignedPool;
+    return unassignedPool.filter(
+      (s) =>
+        s.trackingId.toLowerCase().includes(query) ||
+        s.recipient.fullName.toLowerCase().includes(query) ||
+        s.recipient.city.toLowerCase().includes(query)
+    );
+  }, [unassignedPool, poolSearch]);
 
   const isLoading = !hydrated || status === "loading";
 
@@ -142,9 +159,24 @@ export function DispatchBoard() {
         <Grid container spacing={2.5}>
           {/* Left Column: Unassigned Shipments Pool */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <Card>
-              <CardContent sx={{ p: 2.5, "&:last-child": { pb: 2.5 } }}>
-                <Stack spacing={2}>
+            <Card
+              sx={{
+                height: { xs: "auto", md: 540 },
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <CardContent
+                sx={{
+                  p: 2.5,
+                  flex: 1,
+                  minHeight: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  "&:last-child": { pb: 2.5 },
+                }}
+              >
+                <Stack spacing={1.5} sx={{ flex: 1, minHeight: 0 }}>
                   <Stack
                     direction="row"
                     sx={{
@@ -156,11 +188,46 @@ export function DispatchBoard() {
                       Unassigned Shipments Pool
                     </Typography>
                     <Chip
-                      label={unassignedPool.length}
+                      label={
+                        poolSearch.trim()
+                          ? `${filteredPool.length} / ${unassignedPool.length}`
+                          : unassignedPool.length
+                      }
                       size="small"
                       color="default"
                     />
                   </Stack>
+
+                  <TextField
+                    size="small"
+                    placeholder="Filter pool by tracking ID, name, or city..."
+                    value={poolSearch}
+                    onChange={(e) => setPoolSearch(e.target.value)}
+                    fullWidth
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <SearchRoundedIcon
+                              fontSize="small"
+                              sx={{ color: "text.secondary" }}
+                            />
+                          </InputAdornment>
+                        ),
+                        endAdornment: poolSearch ? (
+                          <InputAdornment position="end">
+                            <IconButton
+                              size="small"
+                              aria-label="Clear pool filter"
+                              onClick={() => setPoolSearch("")}
+                            >
+                              <ClearRoundedIcon fontSize="small" />
+                            </IconButton>
+                          </InputAdornment>
+                        ) : null,
+                      },
+                    }}
+                  />
 
                   {isLoading ? (
                     <Stack spacing={1.5}>
@@ -175,8 +242,9 @@ export function DispatchBoard() {
                           ref={droppableProvided.innerRef}
                           {...droppableProvided.droppableProps}
                           sx={{
+                            flex: 1,
                             minHeight: 220,
-                            maxHeight: { xs: 360, md: 420 },
+                            maxHeight: { xs: 360, md: "none" },
                             overflowY: "auto",
                             p: 1.25,
                             borderRadius: 2,
@@ -192,7 +260,7 @@ export function DispatchBoard() {
                               "border-color 150ms ease, background-color 150ms ease",
                           }}
                         >
-                          {unassignedPool.length === 0 ? (
+                          {filteredPool.length === 0 ? (
                             <Stack
                               spacing={1}
                               sx={{
@@ -205,12 +273,22 @@ export function DispatchBoard() {
                                 sx={{ color: "text.secondary", fontSize: 32 }}
                               />
                               <Typography variant="body2" color="text.secondary">
-                                All parcels are assigned. Drag an Out for
-                                Delivery stop here to unassign it.
+                                {poolSearch.trim()
+                                  ? `No unassigned parcels match "${poolSearch.trim()}".`
+                                  : "All parcels are assigned. Drag an Out for Delivery stop here to unassign it."}
                               </Typography>
+                              {poolSearch.trim() && (
+                                <Button
+                                  size="small"
+                                  variant="text"
+                                  onClick={() => setPoolSearch("")}
+                                >
+                                  Clear filter
+                                </Button>
+                              )}
                             </Stack>
                           ) : (
-                            unassignedPool.map((shipment, index) => (
+                            filteredPool.map((shipment, index) => (
                               <Draggable
                                 key={shipment.trackingId}
                                 draggableId={shipment.trackingId}
@@ -262,9 +340,24 @@ export function DispatchBoard() {
 
           {/* Right Column: Active Driver Queue */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <Card>
-              <CardContent sx={{ p: 2.5, "&:last-child": { pb: 2.5 } }}>
-                <Stack spacing={2}>
+            <Card
+              sx={{
+                height: { xs: "auto", md: 540 },
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <CardContent
+                sx={{
+                  p: 2.5,
+                  flex: 1,
+                  minHeight: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  "&:last-child": { pb: 2.5 },
+                }}
+              >
+                <Stack spacing={1.5} sx={{ flex: 1, minHeight: 0 }}>
                   <Stack
                     direction="row"
                     sx={{
@@ -300,8 +393,9 @@ export function DispatchBoard() {
                           ref={droppableProvided.innerRef}
                           {...droppableProvided.droppableProps}
                           sx={{
+                            flex: 1,
                             minHeight: 220,
-                            maxHeight: { xs: 360, md: 420 },
+                            maxHeight: { xs: 360, md: "none" },
                             overflowY: "auto",
                             p: 1.25,
                             borderRadius: 2,
