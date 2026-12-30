@@ -86,9 +86,12 @@ export function DispatchCard({
     >
       <CardContent sx={{ p: 1.75, "&:last-child": { pb: 1.75 } }}>
         <Stack
-          direction="row"
+          direction={{ xs: "column", sm: "row" }}
           spacing={1.25}
-          sx={{ alignItems: "center", justifyContent: "space-between" }}
+          sx={{
+            alignItems: { xs: "stretch", sm: "center" },
+            justifyContent: "space-between",
+          }}
         >
           <Stack
             direction="row"
@@ -165,12 +168,16 @@ export function DispatchCard({
           <Stack
             direction="row"
             spacing={1}
-            sx={{ alignItems: "center", flexShrink: 0 }}
+            sx={{
+              alignItems: "center",
+              justifyContent: { xs: "space-between", sm: "flex-end" },
+              flexShrink: 0,
+            }}
           >
             <Typography
               variant="body2"
               color="primary.light"
-              sx={{ fontWeight: 600, display: { xs: "none", sm: "block" } }}
+              sx={{ fontWeight: 600 }}
             >
               ${shipment.codTotal.toFixed(2)}
             </Typography>
