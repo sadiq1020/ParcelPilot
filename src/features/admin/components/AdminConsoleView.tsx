@@ -10,6 +10,7 @@ import {
   seedShipments,
 } from "@/features/shipments/logic/shipments.slice";
 import { DispatchBoard } from "./DispatchBoard";
+import { MasterShipmentTable } from "./MasterShipmentTable";
 import { ResetDemoDialog } from "./ResetDemoDialog";
 
 export function AdminConsoleView() {
@@ -24,7 +25,7 @@ export function AdminConsoleView() {
   };
 
   return (
-    <Stack spacing={3}>
+    <Stack spacing={4} sx={{ minWidth: 0 }}>
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={2}
@@ -53,6 +54,8 @@ export function AdminConsoleView() {
       </Stack>
 
       <DispatchBoard />
+
+      <MasterShipmentTable />
 
       <ResetDemoDialog
         open={resetDialogOpen}
