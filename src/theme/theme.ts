@@ -316,6 +316,11 @@ export const parcelPilotTheme = createTheme({
         root: {
           color: forestGoldColors.textSecondary,
           fontSize: "0.875rem",
+          "&.MuiInputLabel-shrink": {
+            backgroundColor: forestGoldColors.cardSurface,
+            paddingInline: 6,
+            borderRadius: 4,
+          },
           "&.Mui-focused": {
             color: forestGoldColors.gold,
           },

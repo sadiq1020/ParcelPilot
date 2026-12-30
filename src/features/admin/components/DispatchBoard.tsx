@@ -161,7 +161,7 @@ export function DispatchBoard() {
           <Grid size={{ xs: 12, md: 6 }}>
             <Card
               sx={{
-                height: { xs: "auto", md: 540 },
+                height: { xs: "auto", md: 430 },
                 display: "flex",
                 flexDirection: "column",
               }}
@@ -342,7 +342,7 @@ export function DispatchBoard() {
           <Grid size={{ xs: 12, md: 6 }}>
             <Card
               sx={{
-                height: { xs: "auto", md: 540 },
+                height: { xs: "auto", md: 430 },
                 display: "flex",
                 flexDirection: "column",
               }}
