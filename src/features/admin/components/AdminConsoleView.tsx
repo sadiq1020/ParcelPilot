@@ -1,0 +1,64 @@
+"use client";
+
+import { useState } from "react";
+import { Button, Stack, Typography } from "@mui/material";
+import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { selectShipmentsStatus } from "@/features/shipments/logic/shipments.selectors";
+import {
+  resetDemoData,
+  seedShipments,
+} from "@/features/shipments/logic/shipments.slice";
+import { DispatchBoard } from "./DispatchBoard";
+import { ResetDemoDialog } from "./ResetDemoDialog";
+
+export function AdminConsoleView() {
+  const dispatch = useAppDispatch();
+  const status = useAppSelector(selectShipmentsStatus);
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
+
+  const handleConfirmReset = () => {
+    setResetDialogOpen(false);
+    dispatch(resetDemoData());
+    void dispatch(seedShipments());
+  };
+
+  return (
+    <Stack spacing={3}>
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{
+          justifyContent: "space-between",
+          alignItems: { xs: "flex-start", sm: "center" },
+        }}
+      >
+        <Stack spacing={0.5}>
+          <Typography variant="h2">Dispatch Console</Typography>
+          <Typography variant="body2" color="text.secondary">
+            Assign unassigned parcels to the active driver queue, reorder
+            stops, and monitor live last-mile execution.
+          </Typography>
+        </Stack>
+
+        <Button
+          variant="outlined"
+          size="small"
+          startIcon={<RestartAltRoundedIcon fontSize="small" />}
+          onClick={() => setResetDialogOpen(true)}
+          disabled={status === "loading"}
+        >
+          Reset Demo Data
+        </Button>
+      </Stack>
+
+      <DispatchBoard />
+
+      <ResetDemoDialog
+        open={resetDialogOpen}
+        onClose={() => setResetDialogOpen(false)}
+        onConfirm={handleConfirmReset}
+      />
+    </Stack>
+  );
+}
